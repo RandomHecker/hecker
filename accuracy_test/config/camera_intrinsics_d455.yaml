@@ -1,0 +1,17 @@
+# D455 內參快照（來源：realsense_config.py 實測輸出 2026-03-04）
+camera_model: pinhole
+fx: 385.8720703125
+fy: 385.4777526855469
+cx: 321.335205078125
+cy: 238.71563720703125
+width: 640
+height: 480
+distortion_model: inverse_brown_conrady
+distortion_coeffs:
+  - -0.05717717856168747
+  - 0.06957483291625977
+  - -0.0008961517014540732
+  - 8.3224250602143e-07
+  - -0.022787895053625107
+depth_scale: 0.0010000000474974513  # 由裝置回報
+frame_id: d455_color_optical_frame

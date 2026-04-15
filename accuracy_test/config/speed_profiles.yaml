@@ -1,0 +1,13 @@
+profiles:
+  slow:
+    cartesian_speed: 0.05   # m/s
+    cartesian_accel: 0.2    # m/s^2
+    cycles: 3
+  medium:
+    cartesian_speed: 0.15
+    cartesian_accel: 0.4
+    cycles: 3
+  fast:
+    cartesian_speed: 0.3
+    cartesian_accel: 0.8
+    cycles: 3

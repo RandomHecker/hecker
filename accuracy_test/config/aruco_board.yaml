@@ -1,0 +1,5 @@
+markers_x: 6
+markers_y: 6
+marker_length_m: 0.021
+marker_separation_m: 0.0063
+dictionary: DICT_6X6_250

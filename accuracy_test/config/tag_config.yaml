@@ -1,0 +1,6 @@
+tag_size_m: 0.045  # 單邊長度（公尺）
+target_corner: top_left  # top_left, top_right, bottom_left, bottom_right
+tag_id: 0
+max_depth_jump: 0.01  # 角點鄰域深度離群閾值（公尺）
+median_kernel: 5
+temporal_window: 5

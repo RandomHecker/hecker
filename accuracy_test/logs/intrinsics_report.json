@@ -1,0 +1,32 @@
+{
+  "image_count_total": 50,
+  "image_count_used": 40,
+  "corner_count_used": 958,
+  "train_reprojection_rms": 0.13877480373433587,
+  "val_reprojection_rms": 0.14355019867295168,
+  "val_images_used": 10,
+  "fx": 385.3498328421046,
+  "fy": 385.53227304638165,
+  "cx": 322.45874700662813,
+  "cy": 239.84532051005314,
+  "distortion_coeffs": [
+    -0.06314769120741935,
+    0.14750227648239728,
+    -0.0011491513827711177,
+    -0.00011132687549400056,
+    -0.14284591794358367
+  ],
+  "warnings": [
+    "原廠畸變模型為 inverse_brown_conrady，與 OpenCV plumb_bob 可能不一致（僅提示）"
+  ],
+  "compare_factory": {
+    "fx_pct": -0.135339536228279,
+    "fy_pct": 0.014143581686605632,
+    "cx_px": 1.1235419285031298,
+    "cy_px": 1.129683303021892
+  },
+  "factory_reprojection_rms": 0.1632999835302637,
+  "factory_images_used": 10,
+  "status": "pass",
+  "reasons": []
+}

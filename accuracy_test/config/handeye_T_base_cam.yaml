@@ -1,0 +1,8 @@
+# 以 solve_handeye.py 產生；此處為佔位範本
+T_base_cam:
+  translation: [0.0, 0.0, 0.0]
+  rotation_quat_xyzw: [0.0, 0.0, 0.0, 1.0]
+  frame_ids:
+    base: tm_base
+    camera: d455_color_optical_frame
+  reprojection_rmse: null

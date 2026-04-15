@@ -1,0 +1,90 @@
+system:
+  dry_run: true
+  save_dir: logs
+
+handeye:
+  selected: config/handeye_result_code.yaml
+  compare:
+    - config/handeye_result_code.yaml
+    - config/handeye_result_hand.yaml
+
+robot:
+  tool_pose_source: ros_topic
+  tool_pose_topic: /tool_pose
+  motion_backend: techmanpy
+  robot_ip: 192.168.0.2
+  move_timeout_s: 30.0
+  ptp_speed_percent: 0.08
+  ptp_velocity_mps: 0.05
+  ptp_acc_ms: 200
+  line_speed_mps: 0.05
+  line_acc_ms: 200
+  blend_percent: 15
+  fine_goal: true
+
+gripper:
+  backend: robotiq_2f_topic
+  topic_2f: /Robotiq2FGripperRobotOutput
+  topic_85: /gripper/cmd
+  activate_on_start: true
+  open_value: 0
+  close_value: 235
+  speed_value: 255
+  force_value: 180
+  open_wait_s: 0.8
+  close_wait_s: 1.0
+  robotiq_85_open_m: 0.085
+  robotiq_85_close_m: 0.0
+  robotiq_85_speed_mps: 0.03
+  robotiq_85_force_n: 120.0
+
+camera:
+  width: 1280
+  height: 720
+  fps: 30
+  confidence_threshold: 0.35
+  depth_patch: 9
+  min_depth_m: 0.10
+  max_depth_m: 1.50
+  warmup_frames: 20
+  model_path: reducer_tool.pt
+  target_class: null
+
+frames:
+  tool_to_ee:
+    xyz_m: [0.0, 0.0, 0.140]
+    rpy_deg: [0.0, 0.0, 0.0]
+    note: >
+      這裡是「目前 /tool_pose 所代表工具框架」到「2F-85 理論夾取中心」的偏移。
+      預設值為保守估計，請務必先用 preview 圖確認方向與長度。
+
+grasp:
+  use_current_tool_orientation: true
+  fixed_grasp_rpy_deg: [180.0, 0.0, 90.0]
+  surface_offset_local_m: [0.0, 0.0, 0.0]
+  descend_along_approach_m: 0.0
+  approach_offset_m: 0.10
+  lift_offset_m: 0.12
+  approach_samples: 4
+  lift_samples: 4
+
+planning:
+  backend: moveit
+  group_name: tmr_arm
+  reference_frame: base
+  ee_link: tool0
+  planner_id: RRTConnectkConfigDefault
+  planning_time_s: 3.0
+  num_attempts: 8
+  allow_replanning: true
+  max_velocity_scaling: 0.15
+  max_acceleration_scaling: 0.15
+  cartesian_eef_step_m: 0.005
+  cartesian_jump_threshold: 0.0
+  min_cartesian_fraction: 0.98
+  trajectory_samples: 120
+
+logging:
+  save_preview_png: true
+  save_preview_json: true
+  save_detection_png: true

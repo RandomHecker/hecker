@@ -1,0 +1,31 @@
+camera_model: pinhole
+charuco_dictionary: DICT_6X6_250
+charuco_marker_length_m: 0.02085
+charuco_square_length_m: 0.03475
+charuco_squares_x: 5
+charuco_squares_y: 7
+corner_count_used: 958
+cx: 322.45874700662813
+cy: 239.84532051005314
+depth_scale: 0.0010000000474974513
+distortion_coeffs:
+- -0.06314769120741935
+- 0.14750227648239728
+- -0.0011491513827711177
+- -0.00011132687549400056
+- -0.14284591794358367
+distortion_model: plumb_bob
+frame_id: d455_color_optical_frame
+fx: 385.3498328421046
+fy: 385.53227304638165
+height: 480
+image_count_used: 40
+rms_reprojection_error: 0.13877455172671613
+validation:
+  per_image_rms_max: 0.2021469632154875
+  per_image_rms_mean: 0.13524127696276209
+  train_reprojection_rms: 0.13877480373433587
+  val_images_used: 10
+  val_reprojection_rms: 0.14355019867295168
+  warnings: []
+width: 640
