@@ -14,10 +14,11 @@ catkin_package()
 
 catkin_install_python(
   PROGRAMS
-    scripts/capture_tag.py
-    scripts/capture_charuco.py
     scripts/calibrate_intrinsics.py
+    scripts/capture_charuco.py
+    scripts/handeye_collect_fk.py
     scripts/handeye_collect.py
     scripts/solve_handeye.py
+    scripts/solve_handeye_fk.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
