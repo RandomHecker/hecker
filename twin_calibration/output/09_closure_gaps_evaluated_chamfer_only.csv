@@ -1,0 +1,17 @@
+wall_a,end_a,wall_b,end_b,weight,gap_m
+Wall_0,start,Wall_3,end,1.0,10.021829237842045
+Wall_0,end,Wall_25,start,1.0,0.30990599823091863
+Wall_3,start,Wall_5,end,1.0,10.827599283964226
+Wall_5,start,Wall_7,end,1.0,12.043409687802596
+Wall_7,start,Wall_9,end,1.0,11.911659151799801
+Wall_9,start,Wall_11,end,1.0,11.807917899268814
+Wall_11,start,Wall_13,start,1.0,10.198006358584534
+Wall_13,end,Wall_15,start,1.0,1.026469585455755
+Wall_15,end,Wall_17,end,1.0,0.4979800986844553
+Wall_17,start,Wall_19,start,1.0,0.9740496133697736
+Wall_19,end,Wall_21,end,1.0,4.829061943244992
+Wall_21,start,Wall_33,start,1.0,5.977260102438063
+Wall_33,end,Wall_31,start,1.0,0.504937848255535
+Wall_31,end,Wall_29,end,1.0,0.4730001900619037
+Wall_29,start,Wall_27,start,1.0,0.20268367225016795
+Wall_27,end,Wall_25,end,1.0,0.6017136408267849

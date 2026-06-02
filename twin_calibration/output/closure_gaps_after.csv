@@ -1,0 +1,17 @@
+wall_a,end_a,wall_b,end_b,gap_m
+Wall_0,start,Wall_3,start,0.009197303871926469
+Wall_0,end,Wall_25,start,0.01110604570677628
+Wall_3,end,Wall_5,start,0.001785833510749678
+Wall_5,end,Wall_7,start,0.001231672385825416
+Wall_7,end,Wall_9,start,0.10554430383516988
+Wall_9,end,Wall_11,start,0.14599660165757544
+Wall_11,end,Wall_13,start,0.09176649337126826
+Wall_13,end,Wall_15,start,0.059322630206323494
+Wall_15,end,Wall_17,end,0.11795810287669652
+Wall_17,start,Wall_19,end,0.11206979051245115
+Wall_19,start,Wall_21,start,0.7956240771245978
+Wall_21,end,Wall_33,start,0.08158672699212487
+Wall_33,end,Wall_31,end,0.003852616984217628
+Wall_31,start,Wall_29,end,0.012144752879112725
+Wall_29,start,Wall_27,end,0.002259595301586389
+Wall_27,start,Wall_25,end,0.0023158057295194242

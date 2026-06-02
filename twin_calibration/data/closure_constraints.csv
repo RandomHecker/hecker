@@ -1,0 +1,17 @@
+wall_a,end_a,wall_b,end_b,weight
+Wall_0,start,Wall_3,start,3.0
+Wall_0,end,Wall_25,start,3.0
+Wall_3,end,Wall_5,start,3.0
+Wall_5,end,Wall_7,start,3.0
+Wall_7,end,Wall_9,start,3.0
+Wall_9,end,Wall_11,start,3.0
+Wall_11,end,Wall_13,start,3.0
+Wall_13,end,Wall_15,start,1.0
+Wall_15,end,Wall_17,end,0.5
+Wall_17,start,Wall_19,end,0.5
+Wall_19,start,Wall_21,start,1.0
+Wall_21,end,Wall_33,start,3.0
+Wall_33,end,Wall_31,end,2.0
+Wall_31,start,Wall_29,end,1.0
+Wall_29,start,Wall_27,end,1.0
+Wall_27,start,Wall_25,end,2.0
