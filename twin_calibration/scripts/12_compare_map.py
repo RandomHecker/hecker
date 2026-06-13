@@ -24,7 +24,10 @@ def load_gray(path):
         raise FileNotFoundError(path)
 
     if len(img.shape) == 3:
-        img = cv2.cvtColor(img, cv2.COLOR_BGRA2GRAY)
+        if img.shape[2] == 4:
+            img = cv2.cvtColor(img, cv2.COLOR_BGRA2GRAY)
+        else:
+            img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
     return img
 
@@ -76,11 +79,12 @@ def apply_transform(points, R, t):
     return (R @ points.T).T + t
 
 
-def downsample(points, max_points=60000):
+def downsample(points, max_points=60000, seed=0):
     if len(points) <= max_points:
         return points
 
-    idx = np.random.choice(len(points), max_points, replace=False)
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(points), max_points, replace=False)
     return points[idx]
 
 
@@ -122,6 +126,152 @@ def save_boundary_images(real_boundary, twin_boundary, out_dir):
 
 
 # ============================================================
+# Paper visualization utilities
+# ============================================================
+
+def rotate_points_left_90(points):
+    """
+    Rotate points 90 degrees counter-clockwise for visualization only.
+
+    Original:
+        x, y
+
+    Rotated:
+        x' = -y
+        y' =  x
+    """
+    out = np.zeros_like(points)
+    out[:, 0] = -points[:, 1]
+    out[:, 1] =  points[:, 0]
+    return out
+
+
+def setup_paper_axis(ax):
+    """
+    Remove title, axis labels, ticks, and grid.
+    Keep only the outer frame.
+    """
+    ax.set_title("")
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+    ax.tick_params(
+        left=False,
+        bottom=False,
+        labelleft=False,
+        labelbottom=False
+    )
+
+    ax.grid(False)
+
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_linewidth(0.8)
+        spine.set_color("black")
+
+
+def add_compact_legend(ax):
+    legend = ax.legend(
+        loc="upper right",
+        frameon=True,
+        fontsize=7.5,
+        markerscale=2.8,
+        borderpad=0.22,
+        labelspacing=0.22,
+        handletextpad=0.32,
+        handlelength=0.85,
+        borderaxespad=0.22
+    )
+
+    legend.get_frame().set_linewidth(0.6)
+    legend.get_frame().set_alpha(0.90)
+
+
+def set_equal_axis_with_margin(ax, points_list, margin=1.0):
+    valid = [p for p in points_list if len(p) > 0]
+
+    if len(valid) == 0:
+        return
+
+    pts = np.vstack(valid)
+
+    xmin, ymin = pts.min(axis=0)
+    xmax, ymax = pts.max(axis=0)
+
+    ax.set_xlim(xmin - margin, xmax + margin)
+    ax.set_ylim(ymin - margin, ymax + margin)
+    ax.set_aspect("equal", adjustable="box")
+
+
+def plot_overlay(
+    real_points,
+    twin_points_real,
+    output_path,
+    zoom=False,
+    margin=2.0
+):
+    """
+    Plot real boundary and transformed final twin boundary.
+
+    The points are rotated left 90 degrees only for paper visualization.
+    """
+    real_vis = rotate_points_left_90(real_points)
+    twin_vis = rotate_points_left_90(twin_points_real)
+
+    fig, ax = plt.subplots(figsize=(8, 10))
+
+    ax.scatter(
+        real_vis[:, 0],
+        real_vis[:, 1],
+        s=0.20,
+        c="tab:blue",
+        label="real boundary",
+        alpha=0.70,
+        linewidths=0,
+        zorder=1
+    )
+
+    ax.scatter(
+        twin_vis[:, 0],
+        twin_vis[:, 1],
+        s=0.30,
+        c="tab:green",
+        label="final twin boundary",
+        alpha=0.80,
+        linewidths=0,
+        zorder=2
+    )
+
+    if zoom:
+        set_equal_axis_with_margin(
+            ax,
+            [twin_vis],
+            margin=margin
+        )
+    else:
+        set_equal_axis_with_margin(
+            ax,
+            [real_vis, twin_vis],
+            margin=1.0
+        )
+
+    setup_paper_axis(ax)
+    add_compact_legend(ax)
+
+    plt.savefig(
+        output_path,
+        dpi=600,
+        bbox_inches="tight",
+        pad_inches=0.02
+    )
+
+    plt.close(fig)
+
+
+# ============================================================
 # Main
 # ============================================================
 
@@ -134,12 +284,16 @@ def main():
     parser.add_argument("--twin_map", default="data/twin_map.png")
     parser.add_argument("--twin_yaml", default="data/twin_map.yaml")
 
-    parser.add_argument("--global_tf", default="output/global_transform.npz")
+    parser.add_argument(
+        "--global_tf",
+        default="output/global_transform.npz",
+        help="Use the original sim-to-real transform for final validation."
+    )
 
     parser.add_argument("--real_threshold", type=int, default=80)
     parser.add_argument("--twin_threshold", type=int, default=80)
 
-    parser.add_argument("--tag", default="twin_final")
+    parser.add_argument("--tag", default="final_twin")
 
     args = parser.parse_args()
 
@@ -147,11 +301,16 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     print("============================================================")
-    print("12_compare_twin_map.py")
+    print("12_compare_map.py")
     print("============================================================")
     print(f"Real map : {args.real_map}")
     print(f"Twin map : {args.twin_map}")
     print(f"Global tf: {args.global_tf}")
+    print("")
+    print("Important:")
+    print("  For final validation, this script should normally use")
+    print("  output/global_transform.npz obtained from the original sim_map registration.")
+    print("  Re-registering twin_map with a new transform is useful only as a diagnostic.")
     print("")
 
     # --------------------------------------------------------
@@ -191,8 +350,8 @@ def main():
     real_points = boundary_to_world_points(real_boundary, real_yaml)
     twin_points = boundary_to_world_points(twin_boundary, twin_yaml)
 
-    real_points_ds = downsample(real_points, max_points=80000)
-    twin_points_ds = downsample(twin_points, max_points=80000)
+    real_points_ds = downsample(real_points, max_points=80000, seed=1)
+    twin_points_ds = downsample(twin_points, max_points=80000, seed=2)
 
     # --------------------------------------------------------
     # Apply sim/twin -> real global transform
@@ -246,6 +405,8 @@ def main():
     metrics_df = pd.DataFrame([
         {
             "stage": args.tag,
+            "global_tf": args.global_tf,
+
             "twin_to_real_mean": twin_to_real_metrics["mean"],
             "twin_to_real_median": twin_to_real_metrics["median"],
             "twin_to_real_p90": twin_to_real_metrics["p90"],
@@ -276,85 +437,44 @@ def main():
     # Visualization: full view
     # --------------------------------------------------------
 
-    fig, ax = plt.subplots(figsize=(10, 10))
-
-    ax.scatter(
-        real_points_ds[:, 0],
-        real_points_ds[:, 1],
-        s=0.2,
-        label="real boundary",
-        alpha=0.7,
+    full_fig_path = os.path.join(
+        out_dir,
+        f"12_twin_overlay_full_{args.tag}_paper.png"
     )
 
-    ax.scatter(
-        twin_points_real[:, 0],
-        twin_points_real[:, 1],
-        s=0.3,
-        label="twin boundary transformed to real frame",
-        alpha=0.7,
+    plot_overlay(
+        real_points=real_points_ds,
+        twin_points_real=twin_points_real,
+        output_path=full_fig_path,
+        zoom=False,
+        margin=1.0
     )
-
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True, linewidth=0.3)
-    ax.legend()
-    ax.set_title("Real Map vs Final Twin Map Boundary")
-    ax.set_xlabel("x [m]")
-    ax.set_ylabel("y [m]")
-
-    full_fig_path = os.path.join(out_dir, f"12_twin_overlay_full_{args.tag}.png")
-    plt.tight_layout()
-    plt.savefig(full_fig_path, dpi=300)
-    plt.close(fig)
 
     # --------------------------------------------------------
     # Visualization: zoom based on twin boundary
     # --------------------------------------------------------
 
-    fig, ax = plt.subplots(figsize=(10, 10))
-
-    ax.scatter(
-        real_points_ds[:, 0],
-        real_points_ds[:, 1],
-        s=0.2,
-        label="real boundary",
-        alpha=0.7,
+    zoom_fig_path = os.path.join(
+        out_dir,
+        f"12_twin_overlay_zoom_{args.tag}_paper.png"
     )
 
-    ax.scatter(
-        twin_points_real[:, 0],
-        twin_points_real[:, 1],
-        s=0.3,
-        label="final twin boundary",
-        alpha=0.7,
+    plot_overlay(
+        real_points=real_points_ds,
+        twin_points_real=twin_points_real,
+        output_path=zoom_fig_path,
+        zoom=True,
+        margin=2.0
     )
-
-    xmin, ymin = twin_points_real.min(axis=0)
-    xmax, ymax = twin_points_real.max(axis=0)
-
-    margin = 2.0
-    ax.set_xlim(xmin - margin, xmax + margin)
-    ax.set_ylim(ymin - margin, ymax + margin)
-
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True, linewidth=0.3)
-    ax.legend()
-    ax.set_title("Zoomed Overlay: Real Map vs Final Twin Map")
-    ax.set_xlabel("x [m]")
-    ax.set_ylabel("y [m]")
-
-    zoom_fig_path = os.path.join(out_dir, f"12_twin_overlay_zoom_{args.tag}.png")
-    plt.tight_layout()
-    plt.savefig(zoom_fig_path, dpi=300)
-    plt.close(fig)
 
     print(f"Saved: {full_fig_path}")
     print(f"Saved: {zoom_fig_path}")
     print("")
     print("Please check visually:")
-    print("  1. Twin boundary should overlap the main real boundary.")
+    print("  1. Final twin boundary should overlap the main real boundary.")
     print("  2. Small real-map details not modeled in Isaac Sim may remain unmatched.")
-    print("  3. If the whole twin map is shifted or rotated, check twin_map.yaml origin and global_transform.npz.")
-    print("  4. If only local gaps exist, manually adjust or repair local short walls.")
+    print("  3. For final validation, use the original global_transform.npz.")
+    print("  4. If you also estimate twin_global_transform.npz, use it only as a diagnostic comparison.")
 
 
 if __name__ == "__main__":
