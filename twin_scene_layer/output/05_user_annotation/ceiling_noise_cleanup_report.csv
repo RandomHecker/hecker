@@ -1,0 +1,12 @@
+metric,value
+input_points,310133
+ceiling_hint_points_before,1384
+ceiling_points_after,2196
+auto_added_ceiling_points,812
+candidate_high_points,28600
+z_low,1.9367453861236574
+z_high,2.9712339365482334
+global_floor,0.35312685966491697
+band_source,user_ceiling_hints
+boundary_protected_candidates,20301
+component_count,206

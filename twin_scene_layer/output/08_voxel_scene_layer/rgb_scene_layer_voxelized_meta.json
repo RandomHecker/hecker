@@ -1,0 +1,16 @@
+{
+  "input_points": 305945,
+  "voxel_points": 192882,
+  "voxel_size_m": 0.05,
+  "min_points_per_voxel": 1,
+  "reduction_ratio": 0.6304466489074834,
+  "mean_points_per_kept_voxel": 1.5861770408851008,
+  "median_points_per_kept_voxel": 1.0,
+  "p90_points_per_kept_voxel": 3.0,
+  "rgb_ply_and_show_3d_color_order": "bgr",
+  "label_count_protected_object": 5774,
+  "label_count_floor_auto": 98718,
+  "label_count_wall_auto": 77998,
+  "label_count_column_auto": 1718,
+  "label_count_other_auto_keep": 8674
+}

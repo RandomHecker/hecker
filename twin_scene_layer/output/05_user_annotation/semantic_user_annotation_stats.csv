@@ -1,0 +1,5 @@
+label_id,label_name,count
+0,unlabeled,300348
+1,protected_object,6409
+2,dynamic_remove,1992
+3,ceiling_remove,1384

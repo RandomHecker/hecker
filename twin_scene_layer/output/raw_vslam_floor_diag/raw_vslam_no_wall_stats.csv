@@ -1,0 +1,27 @@
+section,key,value
+input,pcd,data/raw/merged.pcd
+input,label_npz,output/07_reference_correction/vslam_reference_corrected_points.npz
+counts,n_raw,310133
+counts,n_visible,177664
+counts,n_rendered,177664
+label_meta,source,output/07_reference_correction/vslam_reference_corrected_points.npz
+label_meta,label_key,original_labels
+label_meta,keys,"[""xyz"", ""colors"", ""labels"", ""original_xyz"", ""original_labels"", ""corrected_full_xyz"", ""keep_mask"", ""stable_global_floor_bias"", ""stable_bias"", ""residual_floor_mask"", ""structure_base_correction"", ""label_ids"", ""label_names""]"
+label_meta,name_map_found,True
+filter_meta,label_filtering,True
+filter_meta,keep_only_names,[]
+filter_meta,hide_names,"[""wall_auto"", ""column_auto"", ""ceiling_remove""]"
+filter_meta,hide_ids,[]
+filter_meta,matched_name_ids,"{""wall_auto"": 11, ""column_auto"": 12, ""ceiling_remove"": 3}"
+filter_meta,kept_points,177664
+filter_meta,removed_points,132469
+scalar_meta,mode,z_minus_floor
+scalar_meta,min,-3.335639238357544
+scalar_meta,median,0.06980341672897339
+scalar_meta,max,4.377610206604004
+scalar_meta,floor_grid,0.35
+scalar_meta,floor_quantile,0.08
+display_meta,raw_clim_lo,-0.07597055286169052
+display_meta,raw_clim_hi,0.9878731966018677
+display_meta,display_gamma,0.6
+display_meta,diag_cmap,viridis_r

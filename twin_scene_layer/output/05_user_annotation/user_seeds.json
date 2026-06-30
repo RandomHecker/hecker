@@ -1,0 +1,175 @@
+{
+  "seeds": [
+    {
+      "seed_index": 132970,
+      "seed_xyz": [
+        3.2635936737060547,
+        23.614418029785156,
+        1.3234337985515594
+      ],
+      "label_id": 1,
+      "label_name": "protected_object",
+      "action": "add_unlabeled",
+      "new_label_id": 1,
+      "new_label_name": "protected_object",
+      "radius": 2.0,
+      "z_band": 2.5,
+      "connect_gap": 1.0,
+      "candidate_count": 4758,
+      "accepted_count": 4758,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 166211,
+      "seed_xyz": [
+        5.646121501922607,
+        24.225263595581055,
+        1.7885265469551086
+      ],
+      "label_id": 1,
+      "label_name": "protected_object",
+      "action": "add_unlabeled",
+      "new_label_id": 1,
+      "new_label_name": "protected_object",
+      "radius": 2.0,
+      "z_band": 2.0000000000000018,
+      "connect_gap": 0.49999999999999956,
+      "candidate_count": 1651,
+      "accepted_count": 1651,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 173767,
+      "seed_xyz": [
+        6.685620307922363,
+        19.98746109008789,
+        1.2593127906322479
+      ],
+      "label_id": 2,
+      "label_name": "dynamic_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 2,
+      "new_label_name": "dynamic_remove",
+      "radius": 2.0,
+      "z_band": 2.0,
+      "connect_gap": 0.5,
+      "candidate_count": 295,
+      "accepted_count": 295,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 167356,
+      "seed_xyz": [
+        5.945412635803223,
+        22.917430877685547,
+        1.1824450016021728
+      ],
+      "label_id": 2,
+      "label_name": "dynamic_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 2,
+      "new_label_name": "dynamic_remove",
+      "radius": 2.0,
+      "z_band": 2.0,
+      "connect_gap": 0.34999999999999987,
+      "candidate_count": 298,
+      "accepted_count": 298,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 270833,
+      "seed_xyz": [
+        12.790740013122559,
+        23.29876708984375,
+        1.3293315887451171
+      ],
+      "label_id": 2,
+      "label_name": "dynamic_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 2,
+      "new_label_name": "dynamic_remove",
+      "radius": 2.0,
+      "z_band": 2.0,
+      "connect_gap": 0.34999999999999987,
+      "candidate_count": 1399,
+      "accepted_count": 1399,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 178111,
+      "seed_xyz": [
+        6.666720390319824,
+        14.048012733459473,
+        2.7600666999816896
+      ],
+      "label_id": 3,
+      "label_name": "ceiling_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 3,
+      "new_label_name": "ceiling_remove",
+      "radius": 2.5,
+      "z_band": 1.2,
+      "connect_gap": 0.35,
+      "candidate_count": 1156,
+      "accepted_count": 1156,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 191659,
+      "seed_xyz": [
+        7.435959339141846,
+        11.114311218261719,
+        2.7872141122817995
+      ],
+      "label_id": 3,
+      "label_name": "ceiling_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 3,
+      "new_label_name": "ceiling_remove",
+      "radius": 5.0,
+      "z_band": 1.2,
+      "connect_gap": 0.35,
+      "candidate_count": 129,
+      "accepted_count": 129,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 204920,
+      "seed_xyz": [
+        7.973274230957031,
+        7.601322650909424,
+        2.753770422935486
+      ],
+      "label_id": 3,
+      "label_name": "ceiling_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 3,
+      "new_label_name": "ceiling_remove",
+      "radius": 5.0,
+      "z_band": 1.2,
+      "connect_gap": 0.35,
+      "candidate_count": 66,
+      "accepted_count": 66,
+      "compute_time_sec": 0.0
+    },
+    {
+      "seed_index": 134958,
+      "seed_xyz": [
+        3.934671640396118,
+        4.676921844482422,
+        2.4339867353439333
+      ],
+      "label_id": 3,
+      "label_name": "ceiling_remove",
+      "action": "add_unlabeled",
+      "new_label_id": 3,
+      "new_label_name": "ceiling_remove",
+      "radius": 5.0,
+      "z_band": 1.2,
+      "connect_gap": 0.35,
+      "candidate_count": 33,
+      "accepted_count": 33,
+      "compute_time_sec": 0.0
+    }
+  ]
+}

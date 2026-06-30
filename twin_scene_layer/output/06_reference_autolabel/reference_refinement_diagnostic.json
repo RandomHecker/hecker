@@ -1,0 +1,61 @@
+{
+  "global": {
+    "used": 34389,
+    "before_mean": 0.10338710080917218,
+    "before_median": 0.09404546497286835,
+    "after_mean": 0.10238377779850753,
+    "after_median": 0.09017196244968953,
+    "scale": 1.0001981086153997,
+    "yaw_deg": 0.02831919241359342,
+    "tx": -0.02077255514177967,
+    "ty": 0.002480979056230126,
+    "accepted": false,
+    "diagnostic_only": true,
+    "reject_reason": "global_similarity_not_reliably_improving_or_too_large"
+  },
+  "field": {
+    "n_anchors": 130442,
+    "field_source": "structure_anchor_idw",
+    "field_radius": 2.5,
+    "field_knn": 12,
+    "mean_anchor_dist_to_boundary": 0.2425254778601887,
+    "median_anchor_dist_to_boundary": 0.20376744756155957,
+    "n_vertical_anchor": 127181,
+    "n_close_anchor": 108569,
+    "n_compact_anchor": 2120,
+    "anchor_blend_min": 0.35,
+    "anchor_blend_max": 0.95,
+    "mean_field_conf": 0.46132994633828805,
+    "median_field_conf": 0.5728462500723874,
+    "mean_field_magnitude": 0.24921729725346217,
+    "p90_field_magnitude": 0.44999999932517787,
+    "vertical_vertical_cells": 2309,
+    "vertical_vertical_points": 140752,
+    "vertical_vertical_grid_size": 0.18,
+    "vertical_vertical_min_z_span": 0.55,
+    "compact_compact_components": 1,
+    "compact_compact_components_used": 1,
+    "compact_compact_candidate_points": 2120,
+    "compact_compact_selected_points": 2120,
+    "compact_debug": [
+      {
+        "component": 0,
+        "n_points": 2120,
+        "center_x": 9.063793435453789,
+        "center_y": 14.135512799339942,
+        "obs_x": 8.774231910705566,
+        "obs_y": 13.796072006225586,
+        "shift": 0.4461680497801458,
+        "bbox_w": 0.6400717972418146,
+        "bbox_h": 0.820056035643093
+      }
+    ]
+  },
+  "floor": {
+    "floor_source": "auto_lower_envelope_grid",
+    "floor_grid_size": 0.4,
+    "floor_cells": 2617,
+    "floor_bias_median": 0.479006674847416,
+    "floor_bias_mean": 0.474948601691635
+  }
+}

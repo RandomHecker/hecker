@@ -1,0 +1,28 @@
+{
+  "scene_name": "vslam_rgb_scene_layer",
+  "export_time_unix": 1782431200.9894483,
+  "scene_points": 192882,
+  "bbox_min_x": -2.1986846923828125,
+  "bbox_min_y": -7.499313831329346,
+  "bbox_min_z": -0.05000000074505806,
+  "bbox_max_x": 14.144000053405762,
+  "bbox_max_y": 25.831710815429688,
+  "bbox_max_z": 2.3042848110198975,
+  "source_scene_npz": "output/08_voxel_scene_layer/rgb_scene_layer_voxelized.npz",
+  "source_corrected_npz": "output/07_reference_correction/vslam_reference_corrected_points.npz",
+  "source_geometry_npz": "output/04_geometry_filter/static_geometry_prior.npz",
+  "copied_artifacts": {
+    "voxel_stats": "output/10_monitoring_scene_export/reports/rgb_scene_layer_voxelized_stats.csv",
+    "voxel_preview": "output/10_monitoring_scene_export/reports/rgb_scene_layer_voxelized_preview.png",
+    "correction_stats": "output/10_monitoring_scene_export/reports/reference_correction_stats.csv",
+    "correction_height_preview": "output/10_monitoring_scene_export/reports/reference_correction_height_before_after.png",
+    "correction_label_preview": "output/10_monitoring_scene_export/reports/reference_correction_label_preview.png",
+    "evaluation_metrics": "output/10_monitoring_scene_export/reports/scene_layer_evaluation_metrics.csv",
+    "evaluation_preview": "output/10_monitoring_scene_export/reports/scene_layer_evaluation_preview.png"
+  },
+  "label_count_protected_object": 5774,
+  "label_count_floor_auto": 98718,
+  "label_count_wall_auto": 77998,
+  "label_count_column_auto": 1718,
+  "label_count_other_auto_keep": 8674
+}
