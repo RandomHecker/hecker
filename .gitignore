@@ -1,0 +1,11 @@
+# ROS bag data and large replay logs
+*.bag
+*.bag.active
+*.db3
+*.mcap
+bag/
+
+
+# Python caches
+__pycache__/
+*.py[cod]

@@ -276,22 +276,41 @@ class SeedAnnotator(QtWidgets.QMainWindow):
         self.central = QtWidgets.QWidget()
         self.setCentralWidget(self.central)
         layout = QtWidgets.QHBoxLayout(self.central)
+        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setSpacing(8)
 
+        # Main 3D view.  Give most of the width to the point cloud, but make the
+        # right control panel wide enough for large thesis/debugging operation.
         self.plotter = QtInteractor(self.central)
-        layout.addWidget(self.plotter.interactor, stretch=5)
+        layout.addWidget(self.plotter.interactor, stretch=7)
+
+        self._apply_large_panel_style()
 
         panel_scroll = QtWidgets.QScrollArea()
         panel_scroll.setWidgetResizable(True)
-        panel_scroll.setMinimumWidth(330)
+        panel_scroll.setMinimumWidth(int(getattr(args, "panel_width", 520)))
+        panel_scroll.setMaximumWidth(int(getattr(args, "panel_max_width", 720)))
+        panel_scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+
         panel = QtWidgets.QWidget()
         panel_layout = QtWidgets.QVBoxLayout(panel)
+        panel_layout.setContentsMargins(12, 12, 12, 12)
+        panel_layout.setSpacing(10)
         panel_scroll.setWidget(panel)
-        layout.addWidget(panel_scroll, stretch=1)
+        layout.addWidget(panel_scroll, stretch=2)
 
         title = QtWidgets.QLabel("Object / noise picker")
-        title.setStyleSheet("font-weight: bold; font-size: 18px;")
+        title.setStyleSheet("font-weight: bold; font-size: 24px; padding: 4px;")
         panel_layout.addWidget(title)
 
+        # ------------------------------------------------------------------
+        # Collapsible instruction panel.  It starts collapsed so the action
+        # buttons get more vertical space.  Check the box in the group title if
+        # the instructions are needed again.
+        # ------------------------------------------------------------------
+        self.instruction_group, instruction_layout = self._make_collapsible_group(
+            "Instructions / 操作說明", checked=False
+        )
         self.legend = QtWidgets.QLabel(
             "操作方式：\n"
             "1. 選擇目標類型。\n"
@@ -303,54 +322,82 @@ class SeedAnnotator(QtWidgets.QMainWindow):
             "滑鼠左鍵/右鍵只用來旋轉、平移、縮放視角，不用來選點。"
         )
         self.legend.setWordWrap(True)
-        self.legend.setStyleSheet("background-color: #f5f5f5; padding: 8px; border: 1px solid #bdbdbd;")
-        panel_layout.addWidget(self.legend)
+        self.legend.setStyleSheet(
+            "background-color: #f5f5f5; padding: 10px; border: 1px solid #bdbdbd;"
+        )
+        instruction_layout.addWidget(self.legend)
+        panel_layout.addWidget(self.instruction_group)
+        self._toggle_group_children(self.instruction_group, False)
 
-        panel_layout.addWidget(QtWidgets.QLabel("Target type"))
+        # ------------------------------------------------------------------
+        # Target / action panel.
+        # ------------------------------------------------------------------
+        self.target_group, target_layout = self._make_collapsible_group(
+            "Target and action / 標註種類", checked=True
+        )
+
+        target_layout.addWidget(QtWidgets.QLabel("Target type"))
         self.label_combo = QtWidgets.QComboBox()
         for name, lab in USER_LABEL_OPTIONS:
             self.label_combo.addItem(f"{name}", lab)
         self.label_combo.currentIndexChanged.connect(self.update_label_hint)
-        panel_layout.addWidget(self.label_combo)
+        target_layout.addWidget(self.label_combo)
 
         self.label_hint = QtWidgets.QLabel("")
         self.label_hint.setWordWrap(True)
-        self.label_hint.setStyleSheet("color: #444444;")
-        panel_layout.addWidget(self.label_hint)
+        self.label_hint.setStyleSheet("color: #444444; padding: 4px;")
+        target_layout.addWidget(self.label_hint)
 
-        panel_layout.addWidget(QtWidgets.QLabel("Accept action"))
+        target_layout.addWidget(QtWidgets.QLabel("Accept action"))
         self.action_combo = QtWidgets.QComboBox()
         self.action_combo.addItem("Add only to unlabeled points", "add_unlabeled")
         self.action_combo.addItem("Relabel / overwrite selected region", "overwrite")
         self.action_combo.addItem("Erase annotation in selected region", "erase")
-        panel_layout.addWidget(self.action_combo)
+        target_layout.addWidget(self.action_combo)
 
         self.action_hint = QtWidgets.QLabel(
             "Use Add for normal labeling. Use Relabel if the region was previously labeled incorrectly. "
             "Use Erase to clear a wrong annotation back to unlabeled."
         )
         self.action_hint.setWordWrap(True)
-        self.action_hint.setStyleSheet("color: #555555;")
-        panel_layout.addWidget(self.action_hint)
+        self.action_hint.setStyleSheet("color: #555555; padding: 4px;")
+        target_layout.addWidget(self.action_hint)
+        panel_layout.addWidget(self.target_group)
 
+        # Status is always visible because it tells the user what to do next.
         self.status_label = QtWidgets.QLabel("Status: ready")
         self.status_label.setWordWrap(True)
-        self.status_label.setStyleSheet("background-color: #fff4cc; padding: 8px; border: 1px solid #d0b000; font-weight: bold;")
+        self.status_label.setMinimumHeight(58)
+        self.status_label.setStyleSheet(
+            "background-color: #fff4cc; padding: 10px; border: 1px solid #d0b000; "
+            "font-weight: bold; font-size: 17px;"
+        )
         panel_layout.addWidget(self.status_label)
 
-        panel_layout.addWidget(QtWidgets.QLabel("Search distance (m)"))
+        # ------------------------------------------------------------------
+        # Region search / parameter panel.
+        # ------------------------------------------------------------------
+        self.search_group, search_layout = self._make_collapsible_group(
+            "Region search / 搜尋範圍", checked=True
+        )
+
+        search_layout.addWidget(QtWidgets.QLabel("Search distance (m)"))
         self.radius_box = QtWidgets.QDoubleSpinBox()
         self.radius_box.setDecimals(2)
         self.radius_box.setRange(0.05, 12.0)
         self.radius_box.setSingleStep(0.05)
         self.radius_box.setValue(args.default_region_radius)
         self.radius_box.valueChanged.connect(self._on_basic_distance_changed)
-        panel_layout.addWidget(self.radius_box)
+        search_layout.addWidget(self.radius_box)
 
-        self.advanced_group = QtWidgets.QGroupBox("Advanced parameters")
+        self.advanced_group = QtWidgets.QGroupBox("Advanced parameters / 進階參數")
         self.advanced_group.setCheckable(True)
         self.advanced_group.setChecked(False)
         adv = QtWidgets.QFormLayout(self.advanced_group)
+        adv.setLabelAlignment(QtCore.Qt.AlignLeft)
+        adv.setFormAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignTop)
+        adv.setHorizontalSpacing(10)
+        adv.setVerticalSpacing(8)
 
         self.z_box = QtWidgets.QDoubleSpinBox()
         self.z_box.setDecimals(2)
@@ -438,39 +485,59 @@ class SeedAnnotator(QtWidgets.QMainWindow):
         self.recompute_button.clicked.connect(self.recompute_preview)
         adv.addRow(self.recompute_button)
 
-        panel_layout.addWidget(self.advanced_group)
+        search_layout.addWidget(self.advanced_group)
+        panel_layout.addWidget(self.search_group)
         self.advanced_group.toggled.connect(self._toggle_advanced_group)
         self._toggle_advanced_group(False)
 
+        # ------------------------------------------------------------------
+        # Large action button panel.
+        # ------------------------------------------------------------------
+        self.button_group, button_layout = self._make_collapsible_group(
+            "Main actions / 主要操作按鈕", checked=True
+        )
+
         self.pick_button = QtWidgets.QPushButton("Start picking")
         self.pick_button.clicked.connect(self.toggle_picking_mode)
-        panel_layout.addWidget(self.pick_button)
+        button_layout.addWidget(self.pick_button)
 
         self.accept_button = QtWidgets.QPushButton("Accept region")
         self.accept_button.clicked.connect(self.accept_preview)
-        panel_layout.addWidget(self.accept_button)
+        button_layout.addWidget(self.accept_button)
 
         self.reject_button = QtWidgets.QPushButton("Reject region")
         self.reject_button.clicked.connect(self.reject_preview)
-        panel_layout.addWidget(self.reject_button)
+        button_layout.addWidget(self.reject_button)
 
         self.undo_button = QtWidgets.QPushButton("Undo last accepted")
         self.undo_button.clicked.connect(self.undo_last_seed)
-        panel_layout.addWidget(self.undo_button)
+        button_layout.addWidget(self.undo_button)
 
         self.save_button = QtWidgets.QPushButton("Save annotations")
         self.save_button.clicked.connect(self.save_outputs)
-        panel_layout.addWidget(self.save_button)
+        button_layout.addWidget(self.save_button)
 
         self.view_button = QtWidgets.QPushButton("Toggle label view")
         self.view_button.clicked.connect(self.toggle_view)
-        panel_layout.addWidget(self.view_button)
+        button_layout.addWidget(self.view_button)
         self.showing_labels = False
 
+        panel_layout.addWidget(self.button_group)
+
+        # ------------------------------------------------------------------
+        # Collapsible log panel.  It can be closed to give more vertical space
+        # to the action buttons, but remains available when debugging is needed.
+        # ------------------------------------------------------------------
+        self.log_group, log_layout = self._make_collapsible_group(
+            "Log / 訊息紀錄", checked=False
+        )
         self.info = QtWidgets.QTextEdit()
         self.info.setReadOnly(True)
-        self.info.setMinimumHeight(230)
-        panel_layout.addWidget(self.info)
+        self.info.setMinimumHeight(180)
+        log_layout.addWidget(self.info)
+        panel_layout.addWidget(self.log_group)
+        self._toggle_group_children(self.log_group, False)
+
         panel_layout.addStretch()
 
         self.update_label_hint()
@@ -481,6 +548,84 @@ class SeedAnnotator(QtWidgets.QMainWindow):
         self.log(f"Loaded scene: {self.n} points, displaying {len(self.display_idx)} points.")
         self.log("How to pick: Start picking -> move cursor until the red marker snaps to the desired point -> press P.")
 
+
+    def _apply_large_panel_style(self) -> None:
+        """Apply a larger, easier-to-read style to the right control panel."""
+        button_font = int(getattr(self.args, "button_font_size", 18))
+        control_font = int(getattr(self.args, "control_font_size", 16))
+        button_height = int(getattr(self.args, "button_height", 48))
+        self.setStyleSheet(f"""
+            QWidget {{
+                font-size: {control_font}px;
+            }}
+            QGroupBox {{
+                font-size: {control_font + 1}px;
+                font-weight: bold;
+                border: 1px solid #bdbdbd;
+                border-radius: 6px;
+                margin-top: 14px;
+                padding-top: 10px;
+            }}
+            QGroupBox::title {{
+                subcontrol-origin: margin;
+                left: 10px;
+                padding: 0 6px;
+            }}
+            QGroupBox::indicator {{
+                width: 22px;
+                height: 22px;
+            }}
+            QLabel {{
+                font-size: {control_font}px;
+            }}
+            QPushButton {{
+                font-size: {button_font}px;
+                font-weight: bold;
+                min-height: {button_height}px;
+                padding: 8px 12px;
+            }}
+            QComboBox, QDoubleSpinBox {{
+                font-size: {control_font}px;
+                min-height: 38px;
+                padding: 4px;
+            }}
+            QTextEdit {{
+                font-size: {max(13, control_font - 1)}px;
+            }}
+            QScrollArea {{
+                border: none;
+            }}
+        """)
+
+    def _make_collapsible_group(self, title: str, checked: bool = True):
+        """Create a checkable group box whose contents can be collapsed."""
+        group = QtWidgets.QGroupBox(title)
+        group.setCheckable(True)
+        group.setChecked(bool(checked))
+        layout = QtWidgets.QVBoxLayout(group)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(8)
+        group.toggled.connect(lambda state, g=group: self._toggle_group_children(g, state))
+        return group, layout
+
+    def _toggle_group_children(self, group: QtWidgets.QGroupBox, checked: bool) -> None:
+        """Hide/show all direct child widgets/layout contents while keeping group title visible."""
+        lay = group.layout()
+        if lay is None:
+            return
+        for i in range(lay.count()):
+            item = lay.itemAt(i)
+            if item is None:
+                continue
+            w = item.widget()
+            if w is not None:
+                w.setVisible(bool(checked))
+            child_lay = item.layout()
+            if child_lay is not None:
+                for j in range(child_lay.count()):
+                    cw = child_lay.itemAt(j).widget()
+                    if cw is not None:
+                        cw.setVisible(bool(checked))
 
     def _toggle_advanced_group(self, checked: bool) -> None:
         # Keep the group title visible but hide all advanced controls until the
@@ -1241,6 +1386,11 @@ def parse_args():
     p.add_argument("--pick_tolerance", type=float, default=0.012)
     p.add_argument("--max_hover_distance", type=float, default=0.045)
     p.add_argument("--hover_update_sec", type=float, default=0.025)
+    p.add_argument("--panel_width", type=int, default=520)
+    p.add_argument("--panel_max_width", type=int, default=720)
+    p.add_argument("--button_font_size", type=int, default=18)
+    p.add_argument("--button_height", type=int, default=48)
+    p.add_argument("--control_font_size", type=int, default=16)
     p.add_argument("--seed", type=int, default=7)
     p.add_argument(
         "--color_order",
